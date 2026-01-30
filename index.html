@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">테트리스 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="language-selector">
+        <button class="lang-btn" data-lang="ko">🇰🇷 한국어</button>
+        <button class="lang-btn" data-lang="en">🇺🇸 English</button>
+        <button class="lang-btn" data-lang="ja">🇯🇵 日本語</button>
+        <button class="lang-btn" data-lang="zh">🇨🇳 中文</button>
+        <button class="lang-btn" data-lang="es">🇪🇸 Español</button>
+    </div>
+    <h1 class="game-title" data-i18n="gameTitle">테트리스</h1>
+    <div class="container">
+        <div class="game-info">
+            <div class="info-panel">
+                <div class="score-panel">
+                    <p><span data-i18n="score">점수</span>: <span id="score">0</span></p>
+                    <p><span data-i18n="level">레벨</span>: <span id="level">1</span></p>
+                    <p><span data-i18n="lines">라인</span>: <span id="lines">0</span></p>
+                </div>
+                <div class="next-panel">
+                    <p data-i18n="nextBlock">다음 블록</p>
+                    <canvas id="nextCanvas" width="80" height="80"></canvas>
+                </div>
+            </div>
+            <div class="controls">
+                <p><strong data-i18n="controlsTitle">조작법:</strong></p>
+                <p data-i18n="moveLeft">← → : 좌우 이동</p>
+                <p data-i18n="moveDown">↓ : 빠른 낙하</p>
+                <p data-i18n="rotate">↑ : 회전</p>
+                <p data-i18n="hardDrop">스페이스 : 즉시 낙하</p>
+                <p data-i18n="pause">P : 일시정지</p>
+            </div>
+            <div class="button-group">
+                <button id="startBtn" data-i18n="startGame">게임 시작</button>
+                <button id="stopBtn" style="display: none;" data-i18n="stopGame">게임 종료</button>
+            </div>
+        </div>
+        <div class="game-area">
+            <canvas id="gameCanvas" width="240" height="480"></canvas>
+            <div id="gameOverModal" class="modal">
+                <div class="modal-content">
+                    <h2 data-i18n="gameOver">게임 오버</h2>
+                    <p class="final-score"><span data-i18n="finalScore">최종 점수</span>: <span id="finalScore">0</span></p>
+                    <button id="restartBtn" data-i18n="restart">다시 시작</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="tetris.js"></script>
+</body>
+</html>
